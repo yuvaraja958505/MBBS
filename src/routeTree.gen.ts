@@ -9,38 +9,198 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UniversitiesRouteImport } from './routes/universities'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as ExamsRouteImport } from './routes/exams'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as AdmissionProcessRouteImport } from './routes/admission-process'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ExamsNmatRouteImport } from './routes/exams.nmat'
+import { Route as ExamsFmgePatternRouteImport } from './routes/exams.fmge-pattern'
+import { Route as ExamsFmgeRouteImport } from './routes/exams.fmge'
 
+const UniversitiesRoute = UniversitiesRouteImport.update({
+  id: '/universities',
+  path: '/universities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamsRoute = ExamsRouteImport.update({
+  id: '/exams',
+  path: '/exams',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdmissionProcessRoute = AdmissionProcessRouteImport.update({
+  id: '/admission-process',
+  path: '/admission-process',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExamsNmatRoute = ExamsNmatRouteImport.update({
+  id: '/nmat',
+  path: '/nmat',
+  getParentRoute: () => ExamsRoute,
+} as any)
+const ExamsFmgePatternRoute = ExamsFmgePatternRouteImport.update({
+  id: '/fmge-pattern',
+  path: '/fmge-pattern',
+  getParentRoute: () => ExamsRoute,
+} as any)
+const ExamsFmgeRoute = ExamsFmgeRouteImport.update({
+  id: '/fmge',
+  path: '/fmge',
+  getParentRoute: () => ExamsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admission-process': typeof AdmissionProcessRoute
+  '/contact': typeof ContactRoute
+  '/exams': typeof ExamsRouteWithChildren
+  '/gallery': typeof GalleryRoute
+  '/universities': typeof UniversitiesRoute
+  '/exams/fmge': typeof ExamsFmgeRoute
+  '/exams/fmge-pattern': typeof ExamsFmgePatternRoute
+  '/exams/nmat': typeof ExamsNmatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admission-process': typeof AdmissionProcessRoute
+  '/contact': typeof ContactRoute
+  '/exams': typeof ExamsRouteWithChildren
+  '/gallery': typeof GalleryRoute
+  '/universities': typeof UniversitiesRoute
+  '/exams/fmge': typeof ExamsFmgeRoute
+  '/exams/fmge-pattern': typeof ExamsFmgePatternRoute
+  '/exams/nmat': typeof ExamsNmatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admission-process': typeof AdmissionProcessRoute
+  '/contact': typeof ContactRoute
+  '/exams': typeof ExamsRouteWithChildren
+  '/gallery': typeof GalleryRoute
+  '/universities': typeof UniversitiesRoute
+  '/exams/fmge': typeof ExamsFmgeRoute
+  '/exams/fmge-pattern': typeof ExamsFmgePatternRoute
+  '/exams/nmat': typeof ExamsNmatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/admission-process'
+    | '/contact'
+    | '/exams'
+    | '/gallery'
+    | '/universities'
+    | '/exams/fmge'
+    | '/exams/fmge-pattern'
+    | '/exams/nmat'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/admission-process'
+    | '/contact'
+    | '/exams'
+    | '/gallery'
+    | '/universities'
+    | '/exams/fmge'
+    | '/exams/fmge-pattern'
+    | '/exams/nmat'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/admission-process'
+    | '/contact'
+    | '/exams'
+    | '/gallery'
+    | '/universities'
+    | '/exams/fmge'
+    | '/exams/fmge-pattern'
+    | '/exams/nmat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AdmissionProcessRoute: typeof AdmissionProcessRoute
+  ContactRoute: typeof ContactRoute
+  ExamsRoute: typeof ExamsRouteWithChildren
+  GalleryRoute: typeof GalleryRoute
+  UniversitiesRoute: typeof UniversitiesRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/universities': {
+      id: '/universities'
+      path: '/universities'
+      fullPath: '/universities'
+      preLoaderRoute: typeof UniversitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exams': {
+      id: '/exams'
+      path: '/exams'
+      fullPath: '/exams'
+      preLoaderRoute: typeof ExamsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admission-process': {
+      id: '/admission-process'
+      path: '/admission-process'
+      fullPath: '/admission-process'
+      preLoaderRoute: typeof AdmissionProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +208,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exams/nmat': {
+      id: '/exams/nmat'
+      path: '/nmat'
+      fullPath: '/exams/nmat'
+      preLoaderRoute: typeof ExamsNmatRouteImport
+      parentRoute: typeof ExamsRoute
+    }
+    '/exams/fmge-pattern': {
+      id: '/exams/fmge-pattern'
+      path: '/fmge-pattern'
+      fullPath: '/exams/fmge-pattern'
+      preLoaderRoute: typeof ExamsFmgePatternRouteImport
+      parentRoute: typeof ExamsRoute
+    }
+    '/exams/fmge': {
+      id: '/exams/fmge'
+      path: '/fmge'
+      fullPath: '/exams/fmge'
+      preLoaderRoute: typeof ExamsFmgeRouteImport
+      parentRoute: typeof ExamsRoute
+    }
   }
 }
 
+interface ExamsRouteChildren {
+  ExamsFmgeRoute: typeof ExamsFmgeRoute
+  ExamsFmgePatternRoute: typeof ExamsFmgePatternRoute
+  ExamsNmatRoute: typeof ExamsNmatRoute
+}
+
+const ExamsRouteChildren: ExamsRouteChildren = {
+  ExamsFmgeRoute: ExamsFmgeRoute,
+  ExamsFmgePatternRoute: ExamsFmgePatternRoute,
+  ExamsNmatRoute: ExamsNmatRoute,
+}
+
+const ExamsRouteWithChildren = ExamsRoute._addFileChildren(ExamsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AdmissionProcessRoute: AdmissionProcessRoute,
+  ContactRoute: ContactRoute,
+  ExamsRoute: ExamsRouteWithChildren,
+  GalleryRoute: GalleryRoute,
+  UniversitiesRoute: UniversitiesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
