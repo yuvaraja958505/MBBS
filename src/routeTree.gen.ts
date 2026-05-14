@@ -9,22 +9,24 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as UniversitiesRouteImport } from './routes/universities'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ExamsRouteImport } from './routes/exams'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AdmissionProcessRouteImport } from './routes/admission-process'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as UniversitiesIndexRouteImport } from './routes/universities.index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as UniversitiesUniRouteImport } from './routes/universities.$uni'
 import { Route as ExamsNmatRouteImport } from './routes/exams.nmat'
 import { Route as ExamsFmgePatternRouteImport } from './routes/exams.fmge-pattern'
 import { Route as ExamsFmgeRouteImport } from './routes/exams.fmge'
+import { Route as AdminUniversitiesRouteImport } from './routes/admin.universities'
+import { Route as AdminInquiriesRouteImport } from './routes/admin.inquiries'
+import { Route as AdminGalleryRouteImport } from './routes/admin.gallery'
+import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
 
-const UniversitiesRoute = UniversitiesRouteImport.update({
-  id: '/universities',
-  path: '/universities',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
@@ -45,6 +47,11 @@ const AdmissionProcessRoute = AdmissionProcessRouteImport.update({
   path: '/admission-process',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -53,6 +60,21 @@ const AboutRoute = AboutRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UniversitiesIndexRoute = UniversitiesIndexRouteImport.update({
+  id: '/universities/',
+  path: '/universities/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const UniversitiesUniRoute = UniversitiesUniRouteImport.update({
+  id: '/universities/$uni',
+  path: '/universities/$uni',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExamsNmatRoute = ExamsNmatRouteImport.update({
@@ -70,18 +92,45 @@ const ExamsFmgeRoute = ExamsFmgeRouteImport.update({
   path: '/fmge',
   getParentRoute: () => ExamsRoute,
 } as any)
+const AdminUniversitiesRoute = AdminUniversitiesRouteImport.update({
+  id: '/universities',
+  path: '/universities',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminInquiriesRoute = AdminInquiriesRouteImport.update({
+  id: '/inquiries',
+  path: '/inquiries',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminGalleryRoute = AdminGalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDashboardRoute = AdminDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/admission-process': typeof AdmissionProcessRoute
   '/contact': typeof ContactRoute
   '/exams': typeof ExamsRouteWithChildren
   '/gallery': typeof GalleryRoute
-  '/universities': typeof UniversitiesRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/gallery': typeof AdminGalleryRoute
+  '/admin/inquiries': typeof AdminInquiriesRoute
+  '/admin/universities': typeof AdminUniversitiesRoute
   '/exams/fmge': typeof ExamsFmgeRoute
   '/exams/fmge-pattern': typeof ExamsFmgePatternRoute
   '/exams/nmat': typeof ExamsNmatRoute
+  '/universities/$uni': typeof UniversitiesUniRoute
+  '/admin/': typeof AdminIndexRoute
+  '/universities/': typeof UniversitiesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -90,37 +139,57 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/exams': typeof ExamsRouteWithChildren
   '/gallery': typeof GalleryRoute
-  '/universities': typeof UniversitiesRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/gallery': typeof AdminGalleryRoute
+  '/admin/inquiries': typeof AdminInquiriesRoute
+  '/admin/universities': typeof AdminUniversitiesRoute
   '/exams/fmge': typeof ExamsFmgeRoute
   '/exams/fmge-pattern': typeof ExamsFmgePatternRoute
   '/exams/nmat': typeof ExamsNmatRoute
+  '/universities/$uni': typeof UniversitiesUniRoute
+  '/admin': typeof AdminIndexRoute
+  '/universities': typeof UniversitiesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/admission-process': typeof AdmissionProcessRoute
   '/contact': typeof ContactRoute
   '/exams': typeof ExamsRouteWithChildren
   '/gallery': typeof GalleryRoute
-  '/universities': typeof UniversitiesRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/gallery': typeof AdminGalleryRoute
+  '/admin/inquiries': typeof AdminInquiriesRoute
+  '/admin/universities': typeof AdminUniversitiesRoute
   '/exams/fmge': typeof ExamsFmgeRoute
   '/exams/fmge-pattern': typeof ExamsFmgePatternRoute
   '/exams/nmat': typeof ExamsNmatRoute
+  '/universities/$uni': typeof UniversitiesUniRoute
+  '/admin/': typeof AdminIndexRoute
+  '/universities/': typeof UniversitiesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/admin'
     | '/admission-process'
     | '/contact'
     | '/exams'
     | '/gallery'
-    | '/universities'
+    | '/admin/dashboard'
+    | '/admin/gallery'
+    | '/admin/inquiries'
+    | '/admin/universities'
     | '/exams/fmge'
     | '/exams/fmge-pattern'
     | '/exams/nmat'
+    | '/universities/$uni'
+    | '/admin/'
+    | '/universities/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -129,43 +198,51 @@ export interface FileRouteTypes {
     | '/contact'
     | '/exams'
     | '/gallery'
-    | '/universities'
+    | '/admin/dashboard'
+    | '/admin/gallery'
+    | '/admin/inquiries'
+    | '/admin/universities'
     | '/exams/fmge'
     | '/exams/fmge-pattern'
     | '/exams/nmat'
+    | '/universities/$uni'
+    | '/admin'
+    | '/universities'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/admin'
     | '/admission-process'
     | '/contact'
     | '/exams'
     | '/gallery'
-    | '/universities'
+    | '/admin/dashboard'
+    | '/admin/gallery'
+    | '/admin/inquiries'
+    | '/admin/universities'
     | '/exams/fmge'
     | '/exams/fmge-pattern'
     | '/exams/nmat'
+    | '/universities/$uni'
+    | '/admin/'
+    | '/universities/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AdmissionProcessRoute: typeof AdmissionProcessRoute
   ContactRoute: typeof ContactRoute
   ExamsRoute: typeof ExamsRouteWithChildren
   GalleryRoute: typeof GalleryRoute
-  UniversitiesRoute: typeof UniversitiesRoute
+  UniversitiesUniRoute: typeof UniversitiesUniRoute
+  UniversitiesIndexRoute: typeof UniversitiesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/universities': {
-      id: '/universities'
-      path: '/universities'
-      fullPath: '/universities'
-      preLoaderRoute: typeof UniversitiesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/gallery': {
       id: '/gallery'
       path: '/gallery'
@@ -194,6 +271,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdmissionProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -206,6 +290,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/universities/': {
+      id: '/universities/'
+      path: '/universities'
+      fullPath: '/universities/'
+      preLoaderRoute: typeof UniversitiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/universities/$uni': {
+      id: '/universities/$uni'
+      path: '/universities/$uni'
+      fullPath: '/universities/$uni'
+      preLoaderRoute: typeof UniversitiesUniRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exams/nmat': {
@@ -229,8 +334,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExamsFmgeRouteImport
       parentRoute: typeof ExamsRoute
     }
+    '/admin/universities': {
+      id: '/admin/universities'
+      path: '/universities'
+      fullPath: '/admin/universities'
+      preLoaderRoute: typeof AdminUniversitiesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/inquiries': {
+      id: '/admin/inquiries'
+      path: '/inquiries'
+      fullPath: '/admin/inquiries'
+      preLoaderRoute: typeof AdminInquiriesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/gallery': {
+      id: '/admin/gallery'
+      path: '/gallery'
+      fullPath: '/admin/gallery'
+      preLoaderRoute: typeof AdminGalleryRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/dashboard': {
+      id: '/admin/dashboard'
+      path: '/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminDashboardRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
+
+interface AdminRouteChildren {
+  AdminDashboardRoute: typeof AdminDashboardRoute
+  AdminGalleryRoute: typeof AdminGalleryRoute
+  AdminInquiriesRoute: typeof AdminInquiriesRoute
+  AdminUniversitiesRoute: typeof AdminUniversitiesRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminDashboardRoute: AdminDashboardRoute,
+  AdminGalleryRoute: AdminGalleryRoute,
+  AdminInquiriesRoute: AdminInquiriesRoute,
+  AdminUniversitiesRoute: AdminUniversitiesRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface ExamsRouteChildren {
   ExamsFmgeRoute: typeof ExamsFmgeRoute
@@ -249,11 +400,13 @@ const ExamsRouteWithChildren = ExamsRoute._addFileChildren(ExamsRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRouteWithChildren,
   AdmissionProcessRoute: AdmissionProcessRoute,
   ContactRoute: ContactRoute,
   ExamsRoute: ExamsRouteWithChildren,
   GalleryRoute: GalleryRoute,
-  UniversitiesRoute: UniversitiesRoute,
+  UniversitiesUniRoute: UniversitiesUniRoute,
+  UniversitiesIndexRoute: UniversitiesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

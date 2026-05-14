@@ -1,0 +1,32 @@
+# Apache configuration for SPA routing
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  
+  # Ensure /admin/ exists and is handled correctly
+  # Redirect /admin (no slash) to /admin/ (with slash) to avoid directory listing issues
+  RewriteCond %{REQUEST_URI} ^/(.*)/admin$
+  RewriteRule ^(.*) /%1/admin/ [R=301,L]
+  
+  # Allow direct access to admin folder PHP files and uploads
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^admin/(.*)\.php$ admin/$1.php [L]
+  RewriteRule ^admin/uploads/(.*)$ admin/uploads/$1 [L]
+
+  # Specifically handle /admin path to serve index.html even though 'admin' directory exists
+  RewriteRule ^admin(/)?$ index.html [L]
+
+  # Route all other /admin paths to index.html (React handles it)
+  RewriteCond %{REQUEST_URI} ^/admin(/.*)?$ [OR]
+  RewriteCond %{REQUEST_URI} /admin(/.*)?$
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . index.html [L]
+
+  # Redirect to index.html for all other non-file/directory requests
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . index.html [L]
+</IfModule>
+
+# Fallback for some hosting environments
+ErrorDocument 404 /index.html

@@ -1,19 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Linkedin, Youtube, Mail, Phone, MapPin, GraduationCap } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Youtube, Mail, Phone, MapPin } from "lucide-react";
+import logo from "@/assets/logo3.jpeg";
 
 export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="flex items-center gap-2 mb-4">
-            <div className="size-10 rounded-lg bg-gold grid place-items-center">
-              <GraduationCap className="size-5 text-primary" />
-            </div>
-            <div>
-              <div className="font-display font-bold">MBBS Admission</div>
-              <div className="text-xs text-gold tracking-widest uppercase">Expert</div>
-            </div>
+          <div className="flex items-center mb-4">
+            <img src={logo} alt="MBBS Admission Expert" className="h-10 w-auto rounded-lg" />
           </div>
           <p className="text-sm text-primary-foreground/70 leading-relaxed">
             Trusted consultancy guiding students into top government medical universities abroad with
@@ -59,7 +54,8 @@ export function Footer() {
           <h4 className="font-semibold mb-4 text-gold">Contact Info</h4>
           <ul className="space-y-3 text-sm text-primary-foreground/80">
             <li className="flex gap-3"><MapPin className="size-4 mt-0.5 text-gold shrink-0" />Office No. 204, Medical Tower, New Delhi, India</li>
-            <li className="flex gap-3"><Phone className="size-4 mt-0.5 text-gold shrink-0" />+91 98765 43210</li>
+            <li className="flex gap-3"><Phone className="size-4 mt-0.5 text-gold shrink-0" />India: +91 9751799681</li>
+            <li className="flex gap-3"><Phone className="size-4 mt-0.5 text-gold shrink-0" />Abroad: +998990708462</li>
             <li className="flex gap-3"><Mail className="size-4 mt-0.5 text-gold shrink-0" />info@mbbsexpert.com</li>
           </ul>
         </div>
@@ -67,7 +63,11 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-xs text-primary-foreground/60 flex flex-col md:flex-row gap-2 justify-between">
           <p>© {new Date().getFullYear()} MBBS Admission Expert. All rights reserved.</p>
-          <p>Crafted with care for future doctors.</p>
+          <div className="flex gap-4">
+            <Link to="/admin" className="hover:text-gold transition-colors">Admin Portal</Link>
+            <span className="text-white/10">|</span>
+            <p>Crafted with care for future doctors.</p>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { SiteLayout, PageHeader } from "@/components/site/Layout";
+import { SiteLayout } from "@/components/site/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -21,28 +21,59 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
-    setTimeout(() => {
-      toast.success("Inquiry submitted! Our counselor will reach out within 24 hours.");
-      (e.target as HTMLFormElement).reset();
+    
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      name: formData.get("name"),
+      phone: formData.get("phone"),
+      email: formData.get("email"),
+      course: formData.get("course"),
+    };
+
+    try {
+      const response = await fetch("/admin/inquiry_handler.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        toast.success(result.message);
+        (e.target as HTMLFormElement).reset();
+      } else {
+        toast.error(result.message);
+      }
+    } catch (error) {
+      toast.error("Something went wrong. Please try again later.");
+    } finally {
       setSubmitting(false);
-    }, 800);
+    }
   };
 
   return (
     <SiteLayout>
-      <PageHeader eyebrow="Contact" title="Let's plan your MBBS abroad" subtitle="Get free, no-obligation counseling from our experts." />
       <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h1 className="text-4xl md:text-5xl font-bold text-primary">Contact Us</h1>
+            <p className="mt-4 text-muted-foreground text-lg max-w-2xl mx-auto">
+              Get in touch with our experts for free counseling and guidance on your MBBS abroad journey.
+            </p>
+          </div>
+          <div className="grid lg:grid-cols-2 gap-10">
           <div>
             <h2 className="text-2xl font-bold text-primary">Get in touch</h2>
             <p className="mt-3 text-muted-foreground">Reach out by phone, email, or visit our office. We'd love to hear from you.</p>
             <div className="mt-8 space-y-5">
               {[
                 { icon: MapPin, t: "Office Address", d: "Office No. 204, Medical Tower, Connaught Place, New Delhi - 110001" },
-                { icon: Phone, t: "Phone", d: "+91 98765 43210 / +91 11 4567 8900" },
+                { icon: Phone, t: "Phone", d: "India: +91 9751799681 / Abroad: +998990708462" },
                 { icon: Mail, t: "Email", d: "info@mbbsexpert.com" },
                 { icon: Clock, t: "Working Hours", d: "Mon - Sat: 9:00 AM - 7:00 PM" },
               ].map((c) => (
@@ -65,21 +96,21 @@ function ContactPage() {
             <form onSubmit={onSubmit} className="mt-6 space-y-4">
               <div>
                 <Label htmlFor="name">Full Name</Label>
-                <Input id="name" required placeholder="Your name" className="mt-1.5" />
+                <Input id="name" name="name" required placeholder="Your name" className="mt-1.5" />
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="phone">Phone</Label>
-                  <Input id="phone" type="tel" required placeholder="+91" className="mt-1.5" />
+                  <Input id="phone" name="phone" type="tel" required placeholder="+91" className="mt-1.5" />
                 </div>
                 <div>
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" required placeholder="you@email.com" className="mt-1.5" />
+                  <Input id="email" name="email" type="email" required placeholder="you@email.com" className="mt-1.5" />
                 </div>
               </div>
               <div>
                 <Label htmlFor="course">Course Interested In</Label>
-                <select id="course" required className="mt-1.5 w-full h-10 rounded-md border border-input bg-background px-3 text-sm">
+                <select id="course" name="course" required className="mt-1.5 w-full h-10 rounded-md border border-input bg-background px-3 text-sm">
                   <option value="">Select course / country</option>
                   <option>MBBS in Russia</option>
                   <option>MBBS in Kazakhstan</option>
@@ -91,11 +122,12 @@ function ContactPage() {
               <Button type="submit" variant="gold" size="lg" className="w-full" disabled={submitting}>
                 {submitting ? "Sending..." : <>Submit Inquiry <Send /></>}
               </Button>
-              <p className="text-xs text-muted-foreground text-center">Or call us directly at <Link to="/contact" className="text-primary font-semibold">+91 98765 43210</Link></p>
+              <p className="text-xs text-muted-foreground text-center">Or call us directly at <Link to="/contact" className="text-primary font-semibold">+91 9751799681</Link></p>
             </form>
           </Card>
         </div>
-      </section>
+      </div>
+    </section>
     </SiteLayout>
   );
 }
