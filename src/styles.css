@@ -49,16 +49,37 @@
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
+
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
 :root {
@@ -127,22 +148,47 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
 }
 
 @layer utilities {
-  .bg-hero-gradient { background: var(--gradient-hero); }
-  .bg-gold-gradient { background: var(--gradient-gold); }
-  .shadow-elegant { box-shadow: var(--shadow-elegant); }
-  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .bg-hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gold-gradient {
+    background: var(--gradient-gold);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
   .text-gradient-gold {
     background: var(--gradient-gold);
     -webkit-background-clip: text;
@@ -161,6 +207,7 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     transition: all 0.3s ease;
   }
+
   .country-badge:hover {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
     transform: translateY(-3px);
@@ -181,6 +228,7 @@
     box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
     transition: transform 0.3s;
   }
+
   .floating-whatsapp:hover {
     transform: scale(1.1);
   }
@@ -206,24 +254,94 @@
     cursor: pointer;
     transition: all 0.3s;
   }
+
   .enquiry-tab:hover {
     padding-right: 1.5rem;
   }
 
   @keyframes plane-travel {
-    0% { transform: translateX(-400px) translateY(0); }
-    50% { transform: translateX(50vw) translateY(-40px); }
-    100% { transform: translateX(100vw) translateY(0); }
+    0% {
+      transform: translateX(-400px) translateY(0);
+    }
+
+    50% {
+      transform: translateX(50vw) translateY(-40px);
+    }
+
+    100% {
+      transform: translateX(100vw) translateY(0);
+    }
   }
+
   .animate-plane-travel {
     animation: plane-travel 18s linear infinite;
   }
 
   @keyframes bobbing {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-15px);
+    }
   }
+
   .animate-bobbing {
     animation: bobbing 3s ease-in-out infinite;
+  }
+
+  .hero-carousel {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+  .hero-container {
+    display: flex;
+    backface-visibility: hidden;
+    touch-action: pan-y;
+  }
+
+  .hero-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    position: relative;
+    height: 450px;
+  }
+
+  @media (min-width: 768px) {
+    .hero-slide {
+      height: 550px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-slide {
+      height: 650px;
+    }
+  }
+
+  .hero-btn-gradient {
+    background: linear-gradient(90deg, #0f4c75 0%, #3282b8 100%);
+    box-shadow: 0 4px 15px rgba(15, 76, 117, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .hero-btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(15, 76, 117, 0.6);
+    filter: brightness(1.1);
+  }
+
+  .hero-text-shadow {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  body.popup-open .floating-whatsapp,
+  body.popup-open .enquiry-tab {
+    display: none !important;
   }
 }

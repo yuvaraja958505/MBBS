@@ -8,14 +8,18 @@ import {
 import { SiteLayout } from "@/components/site/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import heroSectionImg from "@/assets/hero.png";
-import banner1 from "@/assets/herosection_banner1.jpeg";
-import banner2 from "@/assets/herosection_banner2.jpeg";
-import uniRussia from "@/assets/uni-russia.jpg";
+
+
+import banner1 from "@/assets/image copy.png";
+import banner2 from "@/assets/image copy 2.png";
+
 import uniKazakhstan from "@/assets/uni-kazakhstan.jpg";
 import uniUzbekistan from "@/assets/uni-uzbekistan.jpg";
 import uniGeorgia from "@/assets/uni-georgia.jpg";
 import uniKyrgyzstan from "@/assets/uni-kyrgyzstan.jpg";
+import useEmblaCarousel from "embla-carousel-react";
+import heroImg1 from "@/assets/doc.jpg";
+import heroImg2 from "@/assets/Fergana-Medical-Institute-of-Public-Health.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -71,7 +75,7 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 }
 
 const features = [
-  { icon: ShieldCheck, title: "Trusted Consultancy", desc: "15+ years guiding students with proven results and transparent processes." },
+  { icon: ShieldCheck, title: "Trusted Consultancy", desc: "3+ years guiding students with proven results and transparent processes." },
   { icon: Wallet, title: "Affordable Fee Structure", desc: "Budget-friendly tuition in top government universities — no hidden charges." },
   { icon: Building2, title: "Government Approved", desc: "Only NMC, WHO and MCI recognized universities across the globe." },
   { icon: Headset, title: "End-to-End Support", desc: "From counseling to departure, visa to hostel — we handle everything." },
@@ -95,55 +99,15 @@ const exams = [
 ];
 
 const testimonials = [
-  { name: "Aarav Sharma", uni: "Tver State Medical University", text: "Their team handled everything — from counseling to my visa. I'm now in my 3rd year of MBBS." },
-  { name: "Priya Verma", uni: "Tashkent Medical Academy", text: "Genuine guidance and zero hidden costs. Could not have asked for a better consultant." },
-  { name: "Rohan Mehta", uni: "Tbilisi State Medical University", text: "From day one I felt supported. Even after I reached Georgia they kept checking on me." },
+  { name: "Aarav Sharma", uni: "Andijan State Medical University", text: "Their team handled everything — from counseling to my visa. I'm now in my 3rd year of MBBS." },
+  { name: "Priya Verma", uni: "Bukhara State Medical Institute", text: "Genuine guidance and zero hidden costs. Could not have asked for a better consultant." },
+  { name: "Rohan Mehta", uni: "Samarkand State Medical University", text: "From day one I felt supported. Even after I reached Uzbekistan they kept checking on me." },
 ];
 
-const heroSlides = [
-  {
-    title: "Study <span class='text-gradient-gold'>MBBS in Russia</span>",
-    eyebrow: "Committed to Success",
-    image: heroSectionImg,
-    destinations: true
-  },
-  {
-    title: "Your Gateway to <span class='text-gradient-gold'>Global Medical Education</span>",
-    eyebrow: "Expert Guidance",
-    image: banner1,
-    destinations: false
-  },
-  {
-    title: "Secure Your Future in <span class='text-gradient-gold'>Top Medical Universities</span>",
-    eyebrow: "Affordable Fees",
-    image: banner2,
-    destinations: false
-  }
-];
 
-const destinations = [
-  { name: "Russia", code: "RU" },
-  { name: "Georgia", code: "GE" },
-  { name: "Kazakhstan", code: "KZ" },
-  { name: "Kyrgyzstan", code: "KG" },
-  { name: "Philippines", code: "PH" },
-  { name: "Singapore", code: "SG" },
-  { name: "China", code: "CN" },
-  { name: "Nepal", code: "NP" },
-  { name: "Bangladesh", code: "BD" },
-  { name: "Armenia", code: "AM" },
-  { name: "UK", code: "GB" },
-  { name: "Uzbekistan", code: "UZ" },
-];
 
 function HomePage() {
-  const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentHeroSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
+
 
   const [seen, setSeen] = useState(false);
   const statsRef = useRef<HTMLDivElement>(null);
@@ -156,7 +120,7 @@ function HomePage() {
   }, []);
   const c1 = useCounter(1000, seen);
   const c2 = useCounter(50, seen);
-  const c3 = useCounter(15, seen);
+  const c3 = useCounter(3, seen);
   const c4 = useCounter(98, seen);
 
   const [tIdx, setTIdx] = useState(0);
@@ -164,6 +128,24 @@ function HomePage() {
     const id = setInterval(() => setTIdx((i) => (i + 1) % testimonials.length), 5000);
     return () => clearInterval(id);
   }, []);
+
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    const onSelect = () => setSelectedIndex(emblaApi.selectedScrollSnap());
+    emblaApi.on("select", onSelect);
+    
+    const autoplay = setInterval(() => {
+      emblaApi.scrollNext();
+    }, 6000);
+
+    return () => {
+      emblaApi.off("select", onSelect);
+      clearInterval(autoplay);
+    };
+  }, [emblaApi]);
 
   const [liveUniversities, setLiveUniversities] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -185,114 +167,152 @@ function HomePage() {
     <>
       <SiteLayout>
         {/* HERO CAROUSEL */}
-        <section className="relative overflow-hidden bg-hero-gradient text-primary-foreground">
-          <div aria-hidden className="absolute inset-0 opacity-20">
-            <div className="absolute -top-20 -left-20 size-96 rounded-full bg-gold blur-3xl" />
-            <div className="absolute bottom-0 right-0 size-[28rem] rounded-full bg-primary-glow blur-3xl" />
-            <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeOpacity="0.08" strokeWidth="1" />
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#grid)" />
-            </svg>
-          </div>
-
-          <div className="relative min-h-[600px] lg:min-h-[500px] flex items-center">
-            {heroSlides.map((slide, idx) => (
-              <div
-                key={idx}
-                className={`absolute inset-0 transition-all duration-1000 ease-in-out flex items-center ${idx === currentHeroSlide ? "opacity-100 z-10 translate-x-0" : "opacity-0 -z-0 translate-x-full"
-                  }`}
-              >
-                <div className="max-w-[1440px] mx-auto pl-5 pr-[50px] pt-4 pb-12 grid lg:grid-cols-2 gap-12 items-center justify-between w-full">
-                  <div className="relative z-20 animate-fade-up">
-                    <span className="text-gold font-bold tracking-[0.2em] text-base lg:text-lg uppercase">{slide.eyebrow}</span>
-                    <h1
-                      className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.1] max-w-xl"
-                      dangerouslySetInnerHTML={{ __html: slide.title }}
-                    />
-
-                    {slide.destinations && (
-                      <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-lg">
-                        {destinations.map((d) => (
-                          <div key={d.name} className="country-badge text-primary text-xs lg:text-sm font-medium py-3 px-4">
-                            <span className="font-bold text-primary/60 min-w-[28px]">{d.code}</span>
-                            <span className="font-bold text-primary">{d.name}</span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {!slide.destinations && (
-                      <p className="mt-6 text-lg text-primary-foreground/80 max-w-xl leading-relaxed">
-                        Start your journey towards a successful medical career today. We provide end-to-end support for admissions in world-recognized government universities.
-                      </p>
-                    )}
-
-                    <div className="mt-8">
-                      <Button
-                        variant="gold"
-                        size="lg"
-                        className="rounded-full shadow-gold hover:scale-105 transition-transform px-8"
+        <section className="hero-carousel" ref={emblaRef}>
+          <div className="hero-container">
+            {/* SLIDE 1 */}
+            <div className="hero-slide">
+              <img 
+                src={heroImg1} 
+                className="absolute inset-0 size-full object-cover object-center lg:object-[center_20%]" 
+                alt="Study MBBS Abroad" 
+              />
+              <div className="absolute inset-0 bg-primary/10 bg-gradient-to-r from-primary/60 via-primary/20 to-transparent" />
+              <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+                <Reveal>
+                  <div className="max-w-2xl text-white">
+                    <h1 className="text-4xl md:text-7xl font-bold leading-tight hero-text-shadow uppercase font-display">
+                      STUDY <span className="text-gold">MBBS</span> IN <br />
+                      <span className="relative inline-block">
+                        ABROAD
+                        <div className="absolute -bottom-2 left-0 w-full h-1.5 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full" />
+                      </span>
+                    </h1>
+                    <p className="mt-8 text-lg md:text-2xl text-white/95 max-w-lg hero-text-shadow leading-relaxed font-medium">
+                      Start your journey towards becoming a globally recognized doctor at top international medical universities.
+                    </p>
+                    <div className="mt-12">
+                      <Button 
+                        size="xl" 
+                        className="hero-btn-gradient rounded-full px-10 py-7 text-lg text-white font-bold group shadow-2xl"
                         onClick={() => window.dispatchEvent(new CustomEvent("open-enquiry-popup"))}
                       >
-                        Get Free Counselling
+                        Get Free Counseling <ArrowRight className="ml-3 size-6 group-hover:translate-x-2 transition-transform" />
                       </Button>
                     </div>
                   </div>
-
-                  <div className="relative lg:block h-[400px] lg:h-[500px]">
-                    <div className={`absolute inset-0 flex items-center justify-center lg:justify-end ${slide.destinations ? "lg:scale-125 lg:translate-y-20" : "lg:scale-100"
-                      }`}>
-                      <img
-                        src={slide.image}
-                        alt="Hero Banner"
-                        className={`w-auto h-full object-contain drop-shadow-2xl animate-fade-in ${!slide.destinations ? "rounded-3xl shadow-2xl" : ""
-                          }`}
-                      />
-                    </div>
-                    {/* Decorative glows */}
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-full bg-primary-glow/20 rounded-full blur-[100px] -z-10" />
-                  </div>
-                </div>
+                </Reveal>
               </div>
-            ))}
+            </div>
+
+            {/* SLIDE 2 (Global Colleges) */}
+            <div className="hero-slide">
+              <img 
+                src={heroImg2} 
+                className="absolute inset-0 size-full object-cover object-right lg:object-center" 
+                alt="Top Rated Colleges" 
+              />
+              <div className="absolute inset-0 bg-primary/20 bg-gradient-to-r from-primary/70 via-primary/30 to-transparent" />
+              <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+                <Reveal>
+                  <div className="max-w-2xl text-white">
+                    <p className="text-gold font-bold tracking-[0.2em] uppercase mb-2">Explore</p>
+                    <h2 className="text-4xl md:text-7xl font-bold leading-tight hero-text-shadow uppercase font-display">
+                      Best MBBS <br />
+                      Universities <br />
+                      <span className="text-gold">Worldwide</span>
+                    </h2>
+                    <div className="mt-12">
+                      <Button 
+                        size="xl" 
+                        className="hero-btn-gradient rounded-full px-10 py-7 text-lg text-white font-bold group shadow-2xl"
+                        onClick={() => window.dispatchEvent(new CustomEvent("open-enquiry-popup"))}
+                      >
+                        Book Your Counselling <ArrowRight className="ml-3 size-6 group-hover:translate-x-2 transition-transform" />
+                      </Button>
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            </div>
+
+            {/* SLIDE 3 (Banner) */}
+            <div className="hero-slide">
+              <img 
+                src={banner1} 
+                className="absolute inset-0 size-full object-cover" 
+                alt="MBBS Banner" 
+              />
+              <div className="absolute inset-0 bg-primary/20 bg-gradient-to-r from-primary/70 via-primary/30 to-transparent" />
+              <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+                <Reveal>
+                  <div className="max-w-2xl text-white">
+                    <p className="text-gold font-bold tracking-[0.2em] uppercase mb-2">Join Today</p>
+                    <h2 className="text-4xl md:text-7xl font-bold leading-tight hero-text-shadow uppercase font-display">
+                      Direct <br />
+                      Admission <br />
+                      <span className="text-gold">Guaranteed</span>
+                    </h2>
+                    <div className="mt-12">
+                      <Button 
+                        size="xl" 
+                        className="hero-btn-gradient rounded-full px-10 py-7 text-lg text-white font-bold group shadow-2xl"
+                        onClick={() => window.dispatchEvent(new CustomEvent("open-enquiry-popup"))}
+                      >
+                        Enquire Now <ArrowRight className="ml-3 size-6 group-hover:translate-x-2 transition-transform" />
+                      </Button>
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            </div>
+
+            {/* SLIDE 4 (Banner 2) */}
+            <div className="hero-slide">
+              <img 
+                src={banner2} 
+                className="absolute inset-0 size-full object-cover" 
+                alt="MBBS Excellence" 
+              />
+              <div className="absolute inset-0 bg-primary/20 bg-gradient-to-r from-primary/70 via-primary/30 to-transparent" />
+              <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+                <Reveal>
+                  <div className="max-w-2xl text-white">
+                    <p className="text-gold font-bold tracking-[0.2em] uppercase mb-2">Expert Guidance</p>
+                    <h2 className="text-4xl md:text-7xl font-bold leading-tight hero-text-shadow uppercase font-display">
+                      Secure <br />
+                      Your Future <br />
+                      <span className="text-gold">In Medicine</span>
+                    </h2>
+                    <div className="mt-12">
+                      <Button 
+                        size="xl" 
+                        className="hero-btn-gradient rounded-full px-10 py-7 text-lg text-white font-bold group shadow-2xl"
+                        onClick={() => window.dispatchEvent(new CustomEvent("open-enquiry-popup"))}
+                      >
+                        Talk to Expert <ArrowRight className="ml-3 size-6 group-hover:translate-x-2 transition-transform" />
+                      </Button>
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            </div>
           </div>
 
-          {/* Slide Indicators */}
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-3">
-            {heroSlides.map((_, i) => (
+          {/* CAROUSEL DOTS */}
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+            {[0, 1, 2, 3].map((i) => (
               <button
                 key={i}
-                onClick={() => setCurrentHeroSlide(i)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${i === currentHeroSlide ? "w-10 bg-gold" : "w-4 bg-white/30 hover:bg-white/50"
-                  }`}
+                onClick={() => emblaApi?.scrollTo(i)}
+                className={`h-2.5 rounded-full transition-all duration-300 shadow-lg ${
+                  i === selectedIndex ? "w-10 bg-gold" : "w-2.5 bg-white/40 hover:bg-white/60"
+                }`}
                 aria-label={`Go to slide ${i + 1}`}
               />
             ))}
           </div>
         </section>
 
-        {/* STATS */}
-        <section ref={statsRef} className="bg-secondary border-y">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-            {[
-              { n: c1, suf: "+", label: "Successful Admissions" },
-              { n: c2, suf: "+", label: "Partner Universities" },
-              { n: c3, suf: "+", label: "Years Experience" },
-              { n: c4, suf: "%", label: "Visa Success Rate" },
-            ].map((s, i) => (
-              <div key={i}>
-                <div className="text-3xl md:text-4xl font-bold text-primary font-display">
-                  {s.n}{s.suf}
-                </div>
-                <div className="mt-2 text-xs text-muted-foreground">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </section>
 
         {/* ABOUT */}
         <section className="py-12 md:py-16">
@@ -508,7 +528,7 @@ function HomePage() {
           </div>
         </section>
       </SiteLayout>
-      <a href="https://wa.me/919751799681" target="_blank" rel="noreferrer" className="floating-whatsapp" aria-label="Contact on WhatsApp">
+      <a href="https://wa.me/919655020304" target="_blank" rel="noreferrer" className="floating-whatsapp" aria-label="Contact on WhatsApp">
         <MessageSquare className="size-8" />
       </a>
       <div

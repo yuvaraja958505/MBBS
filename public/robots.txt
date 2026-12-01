@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://brown-woodpecker-701441.hostingersite.com/sitemap.xml
+Sitemap: https://mbbsadmissionexpert.com/sitemap.xml

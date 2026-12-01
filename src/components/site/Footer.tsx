@@ -8,7 +8,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center mb-4">
-            <img src={logo} alt="MBBS Admission Expert" className="h-10 w-auto rounded-lg" />
+            <img src={logo} alt="MBBS Admission Expert" className="h-16 w-auto rounded-lg" />
           </div>
           <p className="text-sm text-primary-foreground/70 leading-relaxed">
             Trusted consultancy guiding students into top government medical universities abroad with
@@ -53,10 +53,10 @@ export function Footer() {
         <div>
           <h4 className="font-semibold mb-4 text-gold">Contact Info</h4>
           <ul className="space-y-3 text-sm text-primary-foreground/80">
-            <li className="flex gap-3"><MapPin className="size-4 mt-0.5 text-gold shrink-0" />Office No. 204, Medical Tower, New Delhi, India</li>
-            <li className="flex gap-3"><Phone className="size-4 mt-0.5 text-gold shrink-0" />India: +91 9751799681</li>
-            <li className="flex gap-3"><Phone className="size-4 mt-0.5 text-gold shrink-0" />Abroad: +998990708462</li>
-            <li className="flex gap-3"><Mail className="size-4 mt-0.5 text-gold shrink-0" />info@mbbsexpert.com</li>
+            <li className="flex gap-3"><MapPin className="size-4 mt-0.5 text-gold shrink-0" />Opp. Raghavendra swamy Temple Junction Salem - 636005</li>
+            <li className="flex gap-3"><Phone className="size-4 mt-0.5 text-gold shrink-0" />India: +91 9655020304, +91 9751799681</li>
+            <li className="flex gap-3"><Phone className="size-4 mt-0.5 text-gold shrink-0" />Abroad: +998 99 070 8462</li>
+            <li className="flex gap-3"><Mail className="size-4 mt-0.5 text-gold shrink-0" />salembusiness37@gmail.com</li>
           </ul>
         </div>
       </div>

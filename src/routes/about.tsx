@@ -10,7 +10,7 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About Us — MBBS Admission Expert" },
-      { name: "description", content: "Learn about MBBS Admission Expert — 15+ years of trusted consultancy guiding students to top government medical universities abroad." },
+      { name: "description", content: "Learn about MBBS Admission Expert — 3+ years of trusted consultancy guiding students to top government medical universities abroad." },
       { property: "og:title", content: "About MBBS Admission Expert" },
     ],
   }),
@@ -18,12 +18,10 @@ export const Route = createFileRoute("/about")({
 });
 
 const timelineData = [
-  { year: "2008", title: "The Beginning", desc: "Started our journey as an Educational Consultant firm in India." },
-  { year: "2012-16", title: "Global Presence", desc: "Made our presence in Ukraine, Russia & China with 200+ admissions per year." },
-  { year: "2017-19", title: "Scaling Up", desc: "300+ MBBS Admissions per year with exclusive University tie-ups." },
-  { year: "2020", title: "2K+ Success", desc: "Proudly crossed the 2000+ total student admissions mark." },
-  { year: "2021", title: "Expanding Horizons", desc: "Several milestones achieved as we expanded our global footprint." },
-  { year: "2026", title: "Future Vision", desc: "Continuing our mission to empower the next generation of global doctors." },
+  { year: "2023", title: "The Beginning", desc: "Started our journey with a vision to provide ethical MBBS guidance." },
+  { year: "2024", title: "Global Presence", desc: "Established strong ties with top universities in Uzbekistan & Georgia." },
+  { year: "2025", title: "Rapid Growth", desc: "Helped hundreds of students secure admissions in world-class medical colleges." },
+  { year: "2026", title: "Continuing Excellence", desc: "Continuing our mission to empower the next generation of global doctors." },
 ];
 
 function AboutPage() {
@@ -57,9 +55,9 @@ function AboutPage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 text-center animate-fade-up relative z-20">
           <p className="text-gold text-sm font-semibold tracking-[0.3em] uppercase mb-4">About Us</p>
-          <h1 className="text-4xl md:text-7xl font-bold tracking-tight">Guiding future doctors <br className="hidden md:block" /> <span className="text-gold">since 2008</span></h1>
+          <h1 className="text-4xl md:text-7xl font-bold tracking-tight">Guiding future doctors <br className="hidden md:block" /> <span className="text-gold">since 2023</span></h1>
           <p className="mt-6 text-lg md:text-xl text-primary-foreground/80 max-w-2xl mx-auto leading-relaxed">
-            A trusted name in MBBS abroad consultancy with 2000+ student admissions across the globe.
+            A trusted name in MBBS abroad consultancy with successful student admissions across the globe.
           </p>
         </div>
       </section>
@@ -71,8 +69,8 @@ function AboutPage() {
             <h2 className="mt-3 text-3xl md:text-4xl font-bold text-primary">Honest guidance. Real results.</h2>
             <p className="mt-5 text-muted-foreground text-lg leading-relaxed">
               MBBS Admission Expert was founded with one mission — to give Indian students transparent and ethical
-              access to world-class medical education abroad. Over the past 18 years, our team of counselors,
-              education officers and visa specialists have helped thousands of students fulfill their dream of
+              access to world-class medical education abroad. Over the past 3 years, our team of counselors,
+              education officers and visa specialists have helped hundreds of students fulfill their dream of
               becoming doctors.
             </p>
             <p className="mt-4 text-muted-foreground leading-relaxed">
@@ -130,7 +128,7 @@ function AboutPage() {
               </svg>
             </div>
 
-            <div className="relative z-10 grid lg:grid-cols-6 gap-12 lg:gap-0 w-full">
+            <div className="relative z-10 grid lg:grid-cols-4 gap-12 lg:gap-0 w-full">
               {timelineData.map((item, idx) => (
                 <div key={idx} className={`flex flex-col items-center text-center group ${idx % 2 === 0 ? 'lg:translate-y-28' : 'lg:-translate-y-28'}`}>
                   {/* Content ABOVE for odd items (2, 4, 6) */}

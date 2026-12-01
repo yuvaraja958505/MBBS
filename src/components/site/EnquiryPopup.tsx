@@ -51,12 +51,19 @@ export function EnquiryPopup() {
 
     window.addEventListener("open-enquiry-popup", handleManualOpen);
     
+    if (open) {
+      document.body.classList.add("popup-open");
+    } else {
+      document.body.classList.remove("popup-open");
+    }
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("open-enquiry-popup", handleManualOpen);
+      document.body.classList.remove("popup-open");
       clearTimeout(timer);
     };
-  }, []);
+  }, [open]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -100,8 +107,8 @@ export function EnquiryPopup() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="max-w-[900px] p-0 overflow-hidden border-none rounded-3xl sm:rounded-[2rem]">
-        <div className="grid lg:grid-cols-[1fr_1.2fr] min-h-[500px]">
+      <DialogContent className="max-w-[900px] p-0 overflow-hidden border-none rounded-3xl sm:rounded-[2rem] max-h-[95vh] overflow-y-auto lg:overflow-visible">
+        <div className="grid lg:grid-cols-[1fr_1.2fr] min-h-0 lg:min-h-[500px]">
           {/* Left Side - Info */}
           <div className="hidden lg:flex flex-col p-10 relative bg-[#e8f5e9] text-primary">
             <div 
@@ -159,38 +166,48 @@ export function EnquiryPopup() {
           </div>
 
           {/* Right Side - Form */}
-          <div className="p-8 md:p-10 bg-white relative">
+          <div className="p-6 md:p-10 bg-white relative">
             <DialogHeader className="text-left sm:text-left mb-6">
-              <DialogTitle className="text-3xl font-bold text-primary">Looking For MBBS Abroad!</DialogTitle>
-              <p className="text-muted-foreground mt-1">Fill in your details below.</p>
+              <DialogTitle className="text-2xl md:text-3xl font-bold text-primary">Looking For MBBS Abroad!</DialogTitle>
+              <p className="text-muted-foreground mt-1 text-sm">Fill in your details below.</p>
             </DialogHeader>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="name">Full Name *</Label>
-                  <Input id="name" name="name" placeholder="John Doe" required className="h-12 rounded-xl" />
+                  <Input id="name" name="name" placeholder="John Doe" required className="h-11 md:h-12 rounded-xl" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Email Address *</Label>
-                  <Input id="email" name="email" type="email" placeholder="john@example.com" required className="h-12 rounded-xl" />
+                  <Input id="email" name="email" type="email" placeholder="john@example.com" required className="h-11 md:h-12 rounded-xl" />
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="phone">Phone Number *</Label>
-                  <Input id="phone" name="phone" type="tel" placeholder="+91" required className="h-12 rounded-xl" />
+                  <Input id="phone" name="phone" type="tel" placeholder="+91" required className="h-11 md:h-12 rounded-xl" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="city">Select City *</Label>
-                  <Input id="city" name="city" placeholder="Your City" required className="h-12 rounded-xl" />
+                  <Input id="city" name="city" placeholder="Your City" required className="h-11 md:h-12 rounded-xl" />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="target">Target Countries *</Label>
-                <Input id="target" name="target" placeholder="e.g. Russia, Georgia, Kazakhstan" required className="h-12 rounded-xl" />
+                <Label htmlFor="target">Select University *</Label>
+                <select id="target" name="target" required className="flex h-11 md:h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+                  <option value="">Select university</option>
+                  <option>Andijan State Medical University</option>
+                  <option>Bukhara State Medical Institute</option>
+                  <option>Fergana Medical Institute of Public Health</option>
+                  <option>Georgia State Medical University</option>
+                  <option>Gulistan State University</option>
+                  <option>Namangan State University</option>
+                  <option>Navoi State University Medical Faculty</option>
+                  <option>Samarkand State Medical University</option>
+                </select>
               </div>
 
               <Button type="submit" disabled={submitting} className="w-full h-14 text-lg font-bold bg-primary hover:bg-primary/90 text-white rounded-xl shadow-lg mt-4">

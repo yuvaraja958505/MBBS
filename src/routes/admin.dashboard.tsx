@@ -19,16 +19,16 @@ export const Route = createFileRoute("/admin/dashboard")({
 });
 
 function DashboardPage() {
-  const [inquiries, setInquiries] = useState<any[]>([]);
+  const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("admin/inquiry_handler.php");
+        const response = await fetch("/admin/dashboard_stats.php");
         const result = await response.json();
         if (result.success) {
-          setInquiries(result.data);
+          setData(result);
         }
       } catch (error) {
         console.error("Failed to fetch dashboard data", error);
@@ -39,14 +39,18 @@ function DashboardPage() {
     fetchData();
   }, []);
 
-  const stats = [
-    { title: "Total Inquiries", value: inquiries.length.toString(), icon: MessageSquare, color: "text-blue-500", bg: "bg-blue-50", trend: "+12%" },
-    { title: "Active Universities", value: "48", icon: GraduationCap, color: "text-gold", bg: "bg-gold/10", trend: "+2" },
-    { title: "Contacted Leads", value: inquiries.filter(i => i.status === 'contacted').length.toString(), icon: Users, color: "text-green-500", bg: "bg-green-50", trend: "+18%" },
-    { title: "Pending", value: inquiries.filter(i => i.status === 'pending').length.toString(), icon: Clock, color: "text-purple-500", bg: "bg-purple-50", trend: "New" },
+  if (loading || !data) return <div className="flex items-center justify-center h-[60vh] text-gold font-bold animate-pulse">Loading Dashboard Data...</div>;
+
+  const { stats, recent_inquiries, db_info } = data;
+
+  const dashboardStats = [
+    { title: "Total Inquiries", value: stats.total_inquiries.toString(), icon: MessageSquare, color: "text-blue-500", bg: "bg-blue-50", trend: "+12%" },
+    { title: "Active Universities", value: stats.total_universities.toString(), icon: GraduationCap, color: "text-gold", bg: "bg-gold/10", trend: "Live" },
+    { title: "Gallery Items", value: stats.total_gallery.toString(), icon: Users, color: "text-green-500", bg: "bg-green-50", trend: "Sync" },
+    { title: "Pending", value: stats.pending_inquiries.toString(), icon: Clock, color: "text-purple-500", bg: "bg-purple-50", trend: "New" },
   ];
 
-  const recentInquiries = inquiries.slice(0, 5).map(inq => ({
+  const processedInquiries = recent_inquiries.map((inq: any) => ({
     name: inq.name,
     university: inq.course,
     date: new Date(inq.created_at).toLocaleDateString(),
@@ -61,14 +65,12 @@ function DashboardPage() {
           <p className="text-muted-foreground mt-1 text-sm font-medium">Welcome back, Admin! Here's what's happening today.</p>
         </div>
         <div className="flex items-center gap-3">
-          <Button variant="outline" className="rounded-xl border-gold/20 hover:bg-gold/5 font-semibold">Download Report</Button>
-          <Button className="rounded-xl bg-primary hover:bg-primary/90 text-white shadow-elegant font-semibold">Add New University</Button>
         </div>
       </div>
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {stats.map((stat, i) => (
+        {dashboardStats.map((stat, i) => (
           <Card key={i} className="border-none shadow-sm hover:shadow-elegant transition-all duration-300 rounded-2xl group overflow-hidden">
             <CardContent className="p-6">
               <div className="flex items-start justify-between">
@@ -110,7 +112,7 @@ function DashboardPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-50">
-                  {recentInquiries.map((row, i) => (
+                  {processedInquiries.map((row: any, i: number) => (
                     <tr key={i} className="hover:bg-gray-50/50 transition-colors group">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
@@ -172,13 +174,20 @@ function DashboardPage() {
             </div>
             
             <div className="pt-6 border-t border-white/10">
-              <p className="text-xs text-white/50 mb-2 font-medium">Storage Usage</p>
-              <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
-                <div className="bg-gold h-full w-[65%]" />
-              </div>
-              <div className="flex justify-between mt-2">
-                <span className="text-[10px] text-white/70">650GB / 1TB</span>
-                <span className="text-[10px] font-bold text-gold">65%</span>
+              <p className="text-xs text-white/50 mb-2 font-medium">Database Info</p>
+              <div className="space-y-2">
+                <div className="flex justify-between text-[10px]">
+                  <span className="text-white/70">Database:</span>
+                  <span className="text-gold font-bold">{db_info.database}</span>
+                </div>
+                <div className="flex justify-between text-[10px]">
+                  <span className="text-white/70">Host:</span>
+                  <span className="text-gold font-bold">{db_info.host}</span>
+                </div>
+                <div className="flex justify-between text-[10px]">
+                  <span className="text-white/70">User:</span>
+                  <span className="text-gold font-bold">{db_info.user}</span>
+                </div>
               </div>
             </div>
           </CardContent>

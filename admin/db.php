@@ -14,14 +14,11 @@ if (strpos($_SERVER['HTTP_HOST'] ?? '', 'localhost') !== false || ($_SERVER['SER
     $password = "";
     $database = "mbbs";
 } else {
-    // Live Hostinger settings (example - these should be updated by the user if they change)
-    // Most hosting environments use 'localhost' for the DB host
+    // Live Database settings
     $host = "localhost";
-    $username = "u531065604_mbbs"; // Common Hostinger username format
-    $password = "MBBS@Expert2026"; // User should set this or use env
-    $database = "u531065604_mbbs";
-    
-    // Note: If Hostinger provides specific credentials, update them here.
+    $username = "tamilnad_mbbs";
+    $password = "YJawg3NYUXtMJ8eApN8c";
+    $database = "tamilnad_mbbs";
 }
 
 // Create Connection

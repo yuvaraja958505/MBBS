@@ -2,7 +2,6 @@ import {
   LayoutDashboard, 
   GraduationCap, 
   MessageSquare, 
-  Settings, 
   LogOut, 
   ChevronRight,
   Image
@@ -28,7 +27,6 @@ const items = [
   { title: "Universities", url: "/admin/universities", icon: GraduationCap },
   { title: "Gallery", url: "/admin/gallery", icon: Image },
   { title: "Inquiries", url: "/admin/inquiries", icon: MessageSquare },
-  { title: "Settings", url: "/admin/settings", icon: Settings },
 ];
 
 export function AdminSidebar() {

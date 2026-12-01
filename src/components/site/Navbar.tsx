@@ -53,9 +53,9 @@ export function Navbar() {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/95 backdrop-blur shadow-sm border-b" : "bg-background/80 backdrop-blur-sm"
         }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 md:h-24 flex items-center justify-between">
         <Link to="/" className="flex items-center">
-          <img src={logo} alt="MBBS Admission Expert" className="h-10 md:h-12 w-auto" />
+          <img src={logo} alt="MBBS Admission Expert" className="h-14 md:h-20 w-auto" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1">

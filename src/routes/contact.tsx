@@ -72,9 +72,9 @@ function ContactPage() {
             <p className="mt-3 text-muted-foreground">Reach out by phone, email, or visit our office. We'd love to hear from you.</p>
             <div className="mt-8 space-y-5">
               {[
-                { icon: MapPin, t: "Office Address", d: "Office No. 204, Medical Tower, Connaught Place, New Delhi - 110001" },
-                { icon: Phone, t: "Phone", d: "India: +91 9751799681 / Abroad: +998990708462" },
-                { icon: Mail, t: "Email", d: "info@mbbsexpert.com" },
+                { icon: MapPin, t: "Office Address", d: "Opp. Raghavendra swamy Temple Junction Salem - 636005" },
+                { icon: Phone, t: "Phone", d: "India: +91 9655020304, +91 9751799681 / Abroad: +998 99 070 8462" },
+                { icon: Mail, t: "Email", d: "salembusiness37@gmail.com" },
                 { icon: Clock, t: "Working Hours", d: "Mon - Sat: 9:00 AM - 7:00 PM" },
               ].map((c) => (
                 <Card key={c.t} className="p-5 flex items-start gap-4 hover:border-gold transition-colors">
@@ -110,19 +110,22 @@ function ContactPage() {
               </div>
               <div>
                 <Label htmlFor="course">Course Interested In</Label>
-                <select id="course" name="course" required className="mt-1.5 w-full h-10 rounded-md border border-input bg-background px-3 text-sm">
-                  <option value="">Select course / country</option>
-                  <option>MBBS in Russia</option>
-                  <option>MBBS in Kazakhstan</option>
-                  <option>MBBS in Uzbekistan</option>
-                  <option>MBBS in Georgia</option>
-                  <option>MBBS in Kyrgyzstan</option>
+                <select id="course" name="course" required className="mt-1.5 w-full h-10 rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                  <option value="">Select university / country</option>
+                  <option>Andijan State Medical University</option>
+                  <option>Bukhara State Medical Institute</option>
+                  <option>Fergana Medical Institute of Public Health</option>
+                  <option>Georgia State Medical University</option>
+                  <option>Gulistan State University</option>
+                  <option>Namangan State University</option>
+                  <option>Navoi State University Medical Faculty</option>
+                  <option>Samarkand State Medical University</option>
                 </select>
               </div>
               <Button type="submit" variant="gold" size="lg" className="w-full" disabled={submitting}>
                 {submitting ? "Sending..." : <>Submit Inquiry <Send /></>}
               </Button>
-              <p className="text-xs text-muted-foreground text-center">Or call us directly at <Link to="/contact" className="text-primary font-semibold">+91 9751799681</Link></p>
+              <p className="text-xs text-muted-foreground text-center">Or call us directly at <Link to="/contact" className="text-primary font-semibold">+91 9655020304</Link></p>
             </form>
           </Card>
         </div>
